@@ -1,67 +1,82 @@
-Name = input("Enter your name: ")
-Roll_number = input("Enter your roll number: ")
-Class = input("Enter your class: ")
+def stud_details():
+    name = input("Enter your name: ")
+    roll_number = input("Enter your roll number: ")
+    student_class = input("Enter your class: ")
 
-maths = int(input("enter your Maths Marks: "))
-if maths < 0 or maths > 100:
-    print("Invalid Marks for Maths. Please enter marks between 0 and 100.")
-    exit()
-science = int(input("enter your Science Marks: "))
-if science < 0 or science > 100:
-    print("Invalid Marks for Science. Please enter marks between 0 and 100.")
-    exit()
-social = int(input("enter your Social Marks: "))
-if social < 0 or social > 100:
-    print("Invalid Marks for Social. Please enter marks between 0 and 100.")
-    exit()
-hindi = int(input("enter your Hindi Marks: "))
-if hindi < 0 or hindi > 100:
-    print("Invalid Marks for Hindi. Please enter marks between 0 and 100.")
-    exit()
-print("  ")
-print("  ")
-print("--------Student Report Card-------")
-print(f"Name    : {Name}")
-print(f"Roll Number: {Roll_number}")
-print(f"Class   : {Class}")
-print("-------------------------------")
-print(f"Maths   : {maths}")
-print(f"Science : {science}")
-print(f"Social  : {social}")
-print(f"Hindi   : {hindi}")
-total_marks = maths + science + social + hindi
-print("  ")
-print(f"Total Marks : {total_marks}")
-avg = total_marks / 4
-print(f"Average Marks: {avg}")
-print(f"percentage  : {avg}%")
-if avg >= 90:
-    print("Grade    : A")
-elif avg >= 80:
-    print("Grade    : B")
-elif avg >= 70:
-    print("Grade    : C")
-elif avg >= 60:
-    print("Grade    : D")
-else:
-    print("Grade    : F")
-print("  ")
-if avg >= 90:
-    print("Remarks  : Excellent")
-elif avg >= 80:
-    print("Remarks  : Very Good")
-elif avg >= 70:
-    print("Remarks  : Good")
-elif avg >= 60:
-    print("Remarks  : Average")
-else:
-    print("Remarks  : Poor")
+    return name, roll_number, student_class
 
-if avg <= 35:
-    print("Result   : Fail")
-    print("Better luck next time!")
-else:
-    print("Result   : Pass")
-    print("Congratulations! You have passed the exam.")
+name, roll, student_class = stud_details()
 
-print("--------End of Report Card-------")
+def get_valid_marks(subject):
+    while True:
+        marks = int(input(f"Enter {subject} Marks: "))
+
+        if 0 <= marks <= 100:
+            return marks
+        else:
+            print("Invalid Marks! Enter marks between 0 and 100.")
+maths = get_valid_marks("Maths")
+science = get_valid_marks("Science")
+social = get_valid_marks("Social")
+hindi = get_valid_marks("Hindi")
+
+def calculate_total_marks(maths, science, social, hindi):
+    Total = maths + science + social + hindi
+    return Total
+
+def calculate_avg(Total):
+    Average = Total / 4
+    return Average
+
+def calculate_grade(Average):
+    if Average >= 90:
+        return "A"
+    elif Average >=80:
+        return "B"
+    elif Average >= 70:
+        return "C"
+    elif Average >= 50:
+        return "D"
+    else: 
+        return "F"
+def calculate_result(Average):
+    if Average >= 50:
+        return "pass"
+    else:
+        return "fail"
+def print_report(name, roll, student_class,
+                 maths, science, social, hindi,
+                 total, average, grade, result):
+
+    print("\n" + "=" * 40)
+    print("         STUDENT REPORT CARD")
+    print("=" * 40)
+
+    print(f"Name          : {name}")
+    print(f"Roll Number   : {roll}")
+    print(f"Class         : {student_class}")
+
+    print("-" * 40)
+    print(f"Maths         : {maths}")
+    print(f"Science       : {science}")
+    print(f"Social        : {social}")
+    print(f"Hindi         : {hindi}")
+
+    print("-" * 40)
+    print(f"Total Marks   : {total}/400")
+    print(f"Average       : {average:.2f}%")
+    print(f"Grade         : {grade}")
+    print(f"Result        : {result.upper()}")
+
+    print("=" * 40)
+
+total = calculate_total_marks(maths, science, social, hindi)
+average = calculate_avg(total)
+grade = calculate_grade(average)
+result = calculate_result(average)
+
+print_report(
+    name, roll, student_class,
+    maths, science, social, hindi,
+    total, average, grade, result
+)
