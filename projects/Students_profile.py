@@ -1,7 +1,7 @@
 students = {}
 students["name"] = input("Enter name: ")
 students["age"] = int(input("Enter age: "))
-students["Roll Number"] = input("Enter roll number: ")
+students["Roll no."] = input("Enter roll number: ")
 students["Course"] = input("Enter course: ")
 students["College"] = input("Enter college: ")
 students["City"] = input("Enter city: ")
